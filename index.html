@@ -81,6 +81,14 @@
       <p class="booking-note">The estimate may change if the booking is amended. Hertz notes a 2.53% credit-card processing fee may apply. Pickup and drop-off times are omitted here because the reservation was updated.</p>
     </article>
     <article class="booking-card">
+      <h2>Wānaka stay · Pending approval</h2>
+      <h3>Living Lavish on Rowley</h3>
+      <p>Friday, 5 March – Sunday, 7 March 2027 · 2 nights</p>
+      <p class="booking-meta">Airbnb · 2 adults + 1 infant · Reservation requested</p>
+      <p>Two bedrooms, private parking, dishwasher and dryer listed.</p>
+      <p class="booking-note">Awaiting host confirmation. <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">View Airbnb listing</a></p>
+    </article>
+    <article class="booking-card">
       <h2>Queenstown stay · Booked</h2>
       <h3>Lake front luxury</h3>
       <p>Tuesday, 9 March – Friday, 12 March 2027 · 3 nights</p>
@@ -140,6 +148,11 @@ function selectStop(index) {
   const stop = stops[index];
   list.querySelectorAll('button').forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === index)));
   detail.innerHTML = `<div><h2>${index + 1}. ${stop.name} · ${stop.dateRange} · ${stop.nights}</h2><p>${stop.detail}</p><ul>${stop.sights.map(sight => `<li>${sight}</li>`).join('')}</ul></div><div><img class="photo" src="${stop.photo}" alt="${stop.photoAlt}" loading="lazy"><p class="credit">Photo: <a href="${stop.creditUrl}" target="_blank" rel="noopener noreferrer">${stop.credit}</a></p></div>`;
+  if (stop.name === 'Wānaka') {
+    const stay = document.createElement('p');
+    stay.innerHTML = '<strong>Stay · Pending approval</strong> — <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">Living Lavish on Rowley</a> · 5–7 March';
+    detail.firstElementChild.appendChild(stay);
+  }
   const image = detail.querySelector('img');
   image.addEventListener('error', () => { image.alt = `${stop.photoAlt} (photo unavailable; open the credit link to view it)`; image.removeAttribute('src'); });
 }
