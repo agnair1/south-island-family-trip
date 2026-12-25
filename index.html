@@ -48,6 +48,8 @@
     .distance-bg, .distance-label { pointer-events: none; }
     .island-label { fill: #64756f; font: 500 12px system-ui, sans-serif; letter-spacing: .08em; }
     .map-stop:focus .stop { stroke: #f3a63b; stroke-width: 4; }
+    .map-stop.is-selected .stop { fill: #a34412; stroke: #ffbf47; stroke-width: 5; }
+    .map-stop.is-selected .stop-number { font-weight: 800; }
     .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #596a70; font-size: .9rem; }
     .route-key { width: 22px; border-top: 3px solid #187b83; }
     .stop-key { width: 10px; height: 10px; border-radius: 50%; background: #187b83; margin-left: 10px; }
@@ -183,6 +185,16 @@ const list = document.querySelector('.stop-list');
 const detail = document.getElementById('stop-details');
 function selectStop(index) {
   const stop = stops[index];
+  svg.querySelectorAll('.map-stop').forEach(marker => {
+    const selected = Number(marker.dataset.stopIndex) === index;
+    marker.classList.toggle('is-selected', selected);
+    if (selected) {
+      marker.setAttribute('aria-current', 'location');
+      svg.appendChild(marker);
+    } else {
+      marker.removeAttribute('aria-current');
+    }
+  });
   list.querySelectorAll('button').forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === index)));
   detail.innerHTML = `<div><h2>${index + 1}. ${stop.name} · ${stop.dateRange} · ${stop.nights}</h2><p>${stop.detail}</p><ul>${stop.sights.map(sight => `<li>${sight}</li>`).join('')}</ul></div><div><img class="photo" src="${stop.photo}" alt="${stop.photoAlt}" loading="lazy"><p class="credit">Photo: <a href="${stop.creditUrl}" target="_blank" rel="noopener noreferrer">${stop.credit}</a></p></div>`;
   const stay = tripStays[index];
@@ -197,7 +209,7 @@ function selectStop(index) {
 for (const [index, stop] of stops.entries()) {
   const [x, y] = points[index];
   const markerX = index === 7 ? x - 10 : index === 9 ? x + 10 : x;
-  const marker = add('a', { href: '#stop-details', class: 'map-stop', 'aria-label': `Show stop ${index + 1}: ${stop.name}` });
+  const marker = add('a', { href: '#stop-details', class: 'map-stop', 'data-stop-index': index, 'aria-label': `Show stop ${index + 1}: ${stop.name}` });
   marker.addEventListener('click', event => { event.preventDefault(); selectStop(index); });
   add('circle', { cx: markerX, cy: y, r: 11, class: 'stop' }, marker);
   const number = add('text', { x: markerX, y: y + 4, class: 'stop-number' }, marker);
