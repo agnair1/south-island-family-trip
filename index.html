@@ -45,6 +45,7 @@
     .label { fill: #20303a; font: 600 13px system-ui, sans-serif; paint-order: stroke; stroke: #f7f8f6; stroke-width: 4px; stroke-linejoin: round; }
     .distance-label { fill: #20303a; font: 600 10px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
     .distance-bg { fill: #fff; stroke: #187b83; stroke-width: 1; }
+    .distance-bg, .distance-label { pointer-events: none; }
     .island-label { fill: #64756f; font: 500 12px system-ui, sans-serif; letter-spacing: .08em; }
     .map-stop:focus .stop { stroke: #f3a63b; stroke-width: 4; }
     .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #596a70; font-size: .9rem; }
@@ -169,7 +170,7 @@ const stops = [
   {name:'Haast', xy:[169.041,-43.881], dx:-12, dy:14, anchor:'end', dateRange:'Thu 4 – Fri 5 Mar', nights:'1 night', detail:'A quiet overnight break between the glacier coast and Wānaka; services are limited, so plan fuel and meals ahead.', sights:['Thunder Creek Falls beside the highway','Short forest walks along Haast Pass','Haast visitor centre for local nature and history'], photo:'https://images.squarespace-cdn.com/content/v1/5ba5ef397eb88c39aabb2033/af06e47c-6150-481a-8d5c-ad3774defc97/Thunder%2BCreek%2BFalls%2B2025.jpg?format=750w', photoAlt:'Thunder Creek Falls in a green Haast Pass forest', credit:'A Great Backyard · Corin Walker Bain', creditUrl:'https://www.agreatbackyard.co.nz/west-coast/thunder-creek-falls'},
   {name:'Wānaka', xy:[169.132,-44.694], dx:-12, dy:-10, anchor:'end', dateRange:'Fri 5 – Sun 7 Mar', nights:'2 nights', detail:'A lakeside pause with time to slow down before the alpine stops.', sights:['Lakefront and the Wānaka Tree','Easy lakeside paths and playground breaks','Puzzling World for a family-friendly indoor option'], photo:'https://images.unsplash.com/photo-1706285312199-eb52128d28a5?auto=format&fit=crop&w=1200&q=75', photoAlt:'The Wānaka Tree standing in the lake with mountains behind it', credit:'Unsplash · Richard Lumborg', creditUrl:'https://unsplash.com/photos/a-lone-tree-in-the-middle-of-a-lake-RlpfNahU8TI'},
   {name:'Aoraki / Mt Cook', xy:[170.096,-43.7345], dx:13, dy:-10, anchor:'start', dateRange:'Sun 7 – Mon 8 Mar', nights:'1 night', detail:'A mountain-village stay for big alpine views and short, weather-dependent walks.', sights:['Aoraki/Mt Cook village viewpoints','Tasman Glacier viewpoint','Short sections of the valley tracks, checking current conditions first'], photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Mt_Cook_LC0247.jpg/800px-Mt_Cook_LC0247.jpg', photoAlt:'Aoraki/Mount Cook rising above a glacial valley', credit:'Wikimedia Commons', creditUrl:'https://commons.wikimedia.org/wiki/Aoraki/Mount_Cook'},
-  {name:'Lake Tekapo', xy:[170.5118,-44.0047], dx:-12, dy:15, anchor:'end', dateRange:'Mon 8 – Tue 9 Mar', nights:'1 night', detail:'A scenic lake stop; stay into the evening if you want to enjoy the dark-sky setting.', sights:['Church of the Good Shepherd and the lakeshore','Lake Tekapo viewpoints','Stargazing, weather permitting'], photo:'https://images.unsplash.com/photo-1672801719819-88449880e71c?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=75&w=1200', photoAlt:'The Church of the Good Shepherd beside turquoise Lake Tekapo', credit:'Unsplash', creditUrl:'https://unsplash.com/photos/a-house-on-a-small-island-in-the-middle-of-a-lake-SJB_tkCSCQA'},
+  {name:'Lake Tekapo', xy:[170.5118,-44.0047], dx:14, dy:-12, anchor:'start', dateRange:'Mon 8 – Tue 9 Mar', nights:'1 night', detail:'A scenic lake stop; stay into the evening if you want to enjoy the dark-sky setting.', sights:['Church of the Good Shepherd and the lakeshore','Lake Tekapo viewpoints','Stargazing, weather permitting'], photo:'https://images.unsplash.com/photo-1672801719819-88449880e71c?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=75&w=1200', photoAlt:'The Church of the Good Shepherd beside turquoise Lake Tekapo', credit:'Unsplash', creditUrl:'https://unsplash.com/photos/a-house-on-a-small-island-in-the-middle-of-a-lake-SJB_tkCSCQA'},
   {name:'Queenstown', xy:[168.6626,-45.0312], dx:12, dy:3, anchor:'start', dateRange:'Tue 9 – Fri 12 Mar', nights:'3 nights', detail:'Enjoy the lake and choose a couple of easy outings before heading to Te Anau.', sights:['Queenstown Gardens and the Lake Wakatipu waterfront','A scenic lake cruise','Arrowtown or a short viewpoint drive if the day suits','Optional day trip: Glenorchy scenic drive (about 45 minutes each way); allow time for photo stops'], photo:'https://images.unsplash.com/photo-1696060159045-69025bb6ddfb?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=75&w=1200', photoAlt:'Queenstown and Lake Wakatipu surrounded by mountains', credit:'Unsplash · Declan Chidlow', creditUrl:'https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-lake-surrounded-by-mountains-25_SzQ5zeEQ'},
   {name:'Te Anau', xy:[167.718,-45.4167], dx:-12, dy:15, anchor:'end', dateRange:'Fri 12 – Sun 14 Mar', nights:'2 nights', detail:'A gentle base for Fiordland, with the option of a Milford Sound day trip if you are comfortable with a long outing.', sights:['Te Anau lakefront and bird sanctuary','A Fiordland cruise or visitor centre','Milford Sound as a full-day outing'], photo:'https://images.unsplash.com/photo-1693886225430-e2d74412fc66?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=75&w=1200', photoAlt:'A quiet bench overlooking Lake Te Anau and the mountains', credit:'Unsplash · Richard Lin', creditUrl:'https://unsplash.com/photos/a-lake-with-mountains-in-the-background-and-a-bench-in-the-foreground-Yii_mO1FhAY'},
   {name:'Queenstown', xy:[168.6626,-45.0312], dx:12, dy:3, anchor:'start', dateRange:'Sun 14 – Mon 15 Mar', nights:'1 night', detail:'Return to Queenstown from Te Anau on Sunday for an easier departure day and your direct flight to Australia on Monday, 15 March.', sights:['Keep the last day light','Return the rental car at the airport','Allow time for check-in with your toddler'], photo:'https://images.unsplash.com/photo-1696060159045-69025bb6ddfb?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=75&w=1200', photoAlt:'Queenstown and Lake Wakatipu surrounded by mountains', credit:'Unsplash · Declan Chidlow', creditUrl:'https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-lake-surrounded-by-mountains-25_SzQ5zeEQ'}
@@ -198,7 +199,7 @@ for (const [index, stop] of stops.entries()) {
   const markerX = index === 7 ? x - 10 : index === 9 ? x + 10 : x;
   const marker = add('a', { href: '#stop-details', class: 'map-stop', 'aria-label': `Show stop ${index + 1}: ${stop.name}` });
   marker.addEventListener('click', event => { event.preventDefault(); selectStop(index); });
-  add('circle', { cx: markerX, cy: y, r: 9, class: 'stop' }, marker);
+  add('circle', { cx: markerX, cy: y, r: 11, class: 'stop' }, marker);
   const number = add('text', { x: markerX, y: y + 4, class: 'stop-number' }, marker);
   number.textContent = String(index + 1);
   if (index !== 9) {
@@ -229,7 +230,7 @@ for (let index = 0; index < points.length - 1; index++) {
   const offset = index === 7 ? 18 : 13;
   const x = (x1 + x2) / 2 + (-dy / length) * offset;
   const y = (y1 + y2) / 2 + (dx / length) * offset;
-  const labelAdjustments = [[0, 0], [0, 0], [0, 0], [-12, 0], [-40, -45], [40, -2], [40, 5], [-50, 0]];
+  const labelAdjustments = [[0, 0], [0, 0], [0, 0], [-12, 0], [-40, -45], [70, 30], [40, 5], [-50, 0]];
   const [adjustX, adjustY] = labelAdjustments[index];
   const group = add('g', { transform: `translate(${x + adjustX},${y + adjustY})`, 'aria-hidden': 'true' });
   const label = add('text', { x: 0, y: 0, class: 'distance-label' }, group);
@@ -241,6 +242,8 @@ for (let index = 0; index < points.length - 1; index++) {
   const background = add('rect', { x: box.x - 5, y: box.y - 2, width: box.width + 10, height: box.height + 4, rx: 7, class: 'distance-bg' }, group);
   group.insertBefore(background, label);
 }
+// Keep numbered stops above route labels so every number remains visible and clickable.
+for (const marker of svg.querySelectorAll('.map-stop')) svg.appendChild(marker);
 selectStop(0);
 </script>
 </body>
