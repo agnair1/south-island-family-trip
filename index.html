@@ -19,6 +19,20 @@
     .booking-card p { margin: 0 0 8px; }
     .booking-card .booking-note { color: #596a70; font-size: .86rem; margin: 10px 0 0; }
     .booking-meta { color: #53636b; font-size: .92rem; }
+    .stay-toolbar, .dialog-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .stay-toolbar { margin: 0 0 18px; color: #53636b; font-size: .92rem; }
+    .stay-toolbar button, .dialog-heading button { border: 1px solid #187b83; border-radius: 10px; padding: 9px 16px; background: #187b83; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #e39b32; outline-offset: 3px; }
+    dialog { width: min(600px, calc(100% - 24px)); max-height: 85vh; overflow: auto; border: 1px solid #d5dfda; border-radius: 16px; padding: 20px; color: #20303a; background: #fff; }
+    dialog::backdrop { background: rgb(20 35 40 / 55%); }
+    .dialog-heading { justify-content: space-between; margin-bottom: 12px; }
+    .dialog-heading h2 { margin: 0; }
+    .stay-entry { border-top: 1px solid #d5dfda; padding: 12px 0; }
+    .stay-entry h3 { margin: 0 0 4px; font-size: 1rem; }
+    .stay-entry p { margin: 0 0 5px; }
+    .place-stay { margin-top: 16px; padding: 12px 14px; border: 1px solid #d5dfda; border-radius: 12px; background: #fff; }
+    .place-stay h3 { margin: 0 0 6px; font-size: 1rem; }
+    .place-stay p { margin: 0 0 5px; }
     .map-wrap { width: 100%; overflow: hidden; }
     svg { display: block; width: 100%; height: auto; overflow: hidden; }
     .land { fill: #e1e9e5; stroke: #9aaba5; stroke-width: 1.4; }
@@ -61,7 +75,7 @@
 <main>
   <h1>South Island family trip</h1>
   <p class="intro">Suggested Christchurch arrival to Queenstown departure route. Numbers follow the visit order, including the return to Queenstown after Te Anau. Select a numbered map point or stop below for family-friendly ideas and a photo.</p>
-  <section class="bookings" aria-label="Booked flights, car rental and accommodation">
+  <section class="bookings" aria-label="Flights and car rental">
     <article class="booking-card">
       <h2>Booked flights</h2>
       <h3>Melbourne → Christchurch</h3>
@@ -80,31 +94,15 @@
       <p><strong>Estimated total:</strong> NZ$1,774.45, due at rental</p>
       <p class="booking-note">The estimate may change if the booking is amended. Hertz notes a 2.53% credit-card processing fee may apply. Pickup and drop-off times are omitted here because the reservation was updated.</p>
     </article>
-    <article class="booking-card">
-      <h2>Hokitika stay · Booked</h2>
-      <h3>Stopforths Motel</h3>
-      <p>Tuesday, 2 March – Wednesday, 3 March 2027 · 1 night</p>
-      <p class="booking-meta">Booking.com · 2 adults + 1 child</p>
-      <p>Private parking, kitchenette and soundproof rooms listed.</p>
-      <p class="booking-note"><a href="https://www.booking.com/hotel/nz/stopforths.en-gb.html?checkin=2027-03-02&amp;checkout=2027-03-03&amp;group_adults=2&amp;group_children=1&amp;age=1&amp;no_rooms=1">View motel listing</a></p>
-    </article>
-    <article class="booking-card">
-      <h2>Wānaka stay · Confirmed</h2>
-      <h3>Living Lavish on Rowley</h3>
-      <p>Friday, 5 March – Sunday, 7 March 2027 · 2 nights</p>
-      <p class="booking-meta">Airbnb · 2 adults + 1 infant · Confirmed</p>
-      <p>Two bedrooms, private parking, dishwasher and dryer listed.</p>
-      <p class="booking-note">Confirmed by host. <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">View Airbnb listing</a></p>
-    </article>
-    <article class="booking-card">
-      <h2>Queenstown stay · Booked</h2>
-      <h3>Lake front luxury</h3>
-      <p>Tuesday, 9 March – Friday, 12 March 2027 · 3 nights</p>
-      <p class="booking-meta">Airbnb · 2 adults + 1 infant · 1 bedroom · King bed and cot</p>
-      <p>Lake and mountain views from a private deck. Full kitchen and laundry.</p>
-      <p class="booking-note">Free on-street parking. The home is upstairs. <a href="https://www.airbnb.com.au/rooms/43174754?adults=2&amp;check_in=2027-03-09&amp;check_out=2027-03-12&amp;infants=1">View Airbnb listing</a></p>
-    </article>
   </section>
+  <div class="stay-toolbar">
+    <button type="button" id="all-stays-button" aria-haspopup="dialog">All stays</button>
+    <span>Select a place to see its stay.</span>
+  </div>
+  <dialog id="all-stays-dialog" aria-labelledby="all-stays-title">
+    <div class="dialog-heading"><h2 id="all-stays-title">All stays</h2><button type="button" id="close-stays">Close</button></div>
+    <div id="all-stays-content"></div>
+  </dialog>
   <div class="map-wrap">
     <svg id="trip-map" viewBox="0 0 720 560" role="img" aria-labelledby="map-title map-desc">
       <title id="map-title">South Island road trip map</title>
@@ -116,6 +114,30 @@
   <nav class="stop-list" aria-label="Choose a stop for details"></nav>
   <section id="stop-details" class="detail" aria-live="polite" aria-atomic="true"></section>
 </main>
+<script>
+const tripStays = [
+  {place:'Christchurch', dates:'28 Feb – 2 Mar', nights:'2 nights'},
+  {place:'Hokitika', dates:'2–3 Mar', nights:'1 night', name:'Stopforths Motel', provider:'Booking.com', notes:'Private parking, kitchenette and soundproof rooms listed.', url:'https://www.booking.com/hotel/nz/stopforths.en-gb.html?checkin=2027-03-02&checkout=2027-03-03&group_adults=2&group_children=1&age=1&no_rooms=1'},
+  {place:'Franz Josef', dates:'3–4 Mar', nights:'1 night'},
+  {place:'Haast', dates:'4–5 Mar', nights:'1 night'},
+  {place:'Wānaka', dates:'5–7 Mar', nights:'2 nights', name:'Living Lavish on Rowley', provider:'Airbnb', notes:'Two bedrooms, private parking, dishwasher, dryer, fenced outdoor area and high chair. No portacot provided.', url:'https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&check_in=2027-03-05&check_out=2027-03-07&infants=1'},
+  {place:'Aoraki / Mt Cook', dates:'7–8 Mar', nights:'1 night'},
+  {place:'Lake Tekapo', dates:'8–9 Mar', nights:'1 night'},
+  {place:'Queenstown', dates:'9–12 Mar', nights:'3 nights', name:'Lake front luxury', provider:'Airbnb', notes:'Lake and mountain views, private deck, kitchen and laundry. Free on-street parking. Home is upstairs.', url:'https://www.airbnb.com.au/rooms/43174754?adults=2&check_in=2027-03-09&check_out=2027-03-12&infants=1'},
+  {place:'Te Anau', dates:'12–14 Mar', nights:'2 nights'},
+  {place:'Queenstown', dates:'14–15 Mar', nights:'1 night'}
+];
+function stayMarkup(stay) {
+  return `<h3>${stay.place} · ${stay.dates} · ${stay.nights}</h3><p><strong>Confirmed</strong>${stay.provider ? ' · ' + stay.provider : ''}</p>` +
+    (stay.name ? `<p><strong>${stay.name}</strong></p>` : '<p>Property details not added yet.</p>') +
+    (stay.notes ? `<p>${stay.notes}</p>` : '') +
+    (stay.url ? `<p><a href="${stay.url}" target="_blank" rel="noopener noreferrer">View listing</a></p>` : '');
+}
+const staysDialog = document.getElementById('all-stays-dialog');
+document.getElementById('all-stays-content').innerHTML = tripStays.map(stay => `<article class="stay-entry">${stayMarkup(stay)}</article>`).join('');
+document.getElementById('all-stays-button').addEventListener('click', () => staysDialog.showModal());
+document.getElementById('close-stays').addEventListener('click', () => staysDialog.close());
+</script>
 <script type="module">
 const width = 720, height = 560;
 const svg = document.getElementById('trip-map');
@@ -156,16 +178,12 @@ function selectStop(index) {
   const stop = stops[index];
   list.querySelectorAll('button').forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === index)));
   detail.innerHTML = `<div><h2>${index + 1}. ${stop.name} · ${stop.dateRange} · ${stop.nights}</h2><p>${stop.detail}</p><ul>${stop.sights.map(sight => `<li>${sight}</li>`).join('')}</ul></div><div><img class="photo" src="${stop.photo}" alt="${stop.photoAlt}" loading="lazy"><p class="credit">Photo: <a href="${stop.creditUrl}" target="_blank" rel="noopener noreferrer">${stop.credit}</a></p></div>`;
-  if (stop.name === 'Hokitika') {
-    const stay = document.createElement('p');
-    stay.innerHTML = '<strong>Stay · Booked</strong> — <a href="https://www.booking.com/hotel/nz/stopforths.en-gb.html?checkin=2027-03-02&amp;checkout=2027-03-03&amp;group_adults=2&amp;group_children=1&amp;age=1&amp;no_rooms=1">Stopforths Motel</a> · 2–3 March';
-    detail.firstElementChild.appendChild(stay);
-  }
-  if (stop.name === 'Wānaka') {
-    const stay = document.createElement('p');
-    stay.innerHTML = '<strong>Stay · Confirmed</strong> — <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">Living Lavish on Rowley</a> · 5–7 March';
-    detail.firstElementChild.appendChild(stay);
-  }
+  const stay = tripStays[index];
+  const staySection = document.createElement('section');
+  staySection.className = 'place-stay';
+  staySection.setAttribute('aria-label', 'Accommodation');
+  staySection.innerHTML = '<h2>Stay</h2>' + stayMarkup(stay);
+  detail.firstElementChild.appendChild(staySection);
   const image = detail.querySelector('img');
   image.addEventListener('error', () => { image.alt = `${stop.photoAlt} (photo unavailable; open the credit link to view it)`; image.removeAttribute('src'); });
 }
