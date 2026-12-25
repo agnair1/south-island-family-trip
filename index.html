@@ -33,6 +33,7 @@
     .place-stay { margin-top: 16px; padding: 12px 14px; border: 1px solid #d5dfda; border-radius: 12px; background: #fff; }
     .place-stay h3 { margin: 0 0 6px; font-size: 1rem; }
     .place-stay p { margin: 0 0 5px; }
+    .stay-pending { color: #b42318; font-weight: 700; }
     .map-wrap { width: 100%; overflow: hidden; }
     svg { display: block; width: 100%; height: auto; overflow: hidden; }
     .land { fill: #e1e9e5; stroke: #9aaba5; stroke-width: 1.4; }
@@ -128,8 +129,8 @@ const tripStays = [
   {place:'Queenstown', dates:'14–15 Mar', nights:'1 night'}
 ];
 function stayMarkup(stay) {
-  return `<h3>${stay.place} · ${stay.dates} · ${stay.nights}</h3><p><strong>Confirmed</strong>${stay.provider ? ' · ' + stay.provider : ''}</p>` +
-    (stay.name ? `<p><strong>${stay.name}</strong></p>` : '<p>Property details not added yet.</p>') +
+  return `<h3>${stay.place} · ${stay.dates} · ${stay.nights}</h3>` +
+    (stay.name ? `<p><strong>Confirmed</strong>${stay.provider ? ' · ' + stay.provider : ''}</p><p><strong>${stay.name}</strong></p>` : '<p class="stay-pending">Not booked yet</p>') +
     (stay.notes ? `<p>${stay.notes}</p>` : '') +
     (stay.url ? `<p><a href="${stay.url}" target="_blank" rel="noopener noreferrer">View listing</a></p>` : '');
 }
