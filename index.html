@@ -89,12 +89,12 @@
       <p class="booking-note"><a href="https://www.booking.com/hotel/nz/stopforths.en-gb.html?checkin=2027-03-02&amp;checkout=2027-03-03&amp;group_adults=2&amp;group_children=1&amp;age=1&amp;no_rooms=1">View motel listing</a></p>
     </article>
     <article class="booking-card">
-      <h2>Wānaka stay · Pending approval</h2>
+      <h2>Wānaka stay · Confirmed</h2>
       <h3>Living Lavish on Rowley</h3>
       <p>Friday, 5 March – Sunday, 7 March 2027 · 2 nights</p>
-      <p class="booking-meta">Airbnb · 2 adults + 1 infant · Reservation requested</p>
+      <p class="booking-meta">Airbnb · 2 adults + 1 infant · Confirmed</p>
       <p>Two bedrooms, private parking, dishwasher and dryer listed.</p>
-      <p class="booking-note">Awaiting host confirmation. <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">View Airbnb listing</a></p>
+      <p class="booking-note">Confirmed by host. <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">View Airbnb listing</a></p>
     </article>
     <article class="booking-card">
       <h2>Queenstown stay · Booked</h2>
@@ -163,7 +163,7 @@ function selectStop(index) {
   }
   if (stop.name === 'Wānaka') {
     const stay = document.createElement('p');
-    stay.innerHTML = '<strong>Stay · Pending approval</strong> — <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">Living Lavish on Rowley</a> · 5–7 March';
+    stay.innerHTML = '<strong>Stay · Confirmed</strong> — <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">Living Lavish on Rowley</a> · 5–7 March';
     detail.firstElementChild.appendChild(stay);
   }
   const image = detail.querySelector('img');
