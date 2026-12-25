@@ -34,6 +34,8 @@
     .place-stay h3 { margin: 0 0 6px; font-size: 1rem; }
     .place-stay p { margin: 0 0 5px; }
     .stay-pending { color: #b42318; font-weight: 700; }
+    .pending-summary { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #f0c4be; border-radius: 12px; background: #fff3f1; color: #8f2119; }
+    .pending-summary p { margin: 0; }
     .map-wrap { width: 100%; overflow: hidden; }
     svg { display: block; width: 100%; height: auto; overflow: hidden; }
     .land { fill: #e1e9e5; stroke: #9aaba5; stroke-width: 1.4; }
@@ -100,6 +102,7 @@
     <button type="button" id="all-stays-button" aria-haspopup="dialog">All stays</button>
     <span>Select a place to see its stay.</span>
   </div>
+  <aside class="pending-summary" aria-label="Pending stays"><p id="pending-summary-text" class="stay-pending"></p></aside>
   <dialog id="all-stays-dialog" aria-labelledby="all-stays-title">
     <div class="dialog-heading"><h2 id="all-stays-title">All stays</h2><button type="button" id="close-stays">Close</button></div>
     <div id="all-stays-content"></div>
@@ -134,6 +137,8 @@ function stayMarkup(stay) {
     (stay.notes ? `<p>${stay.notes}</p>` : '') +
     (stay.url ? `<p><a href="${stay.url}" target="_blank" rel="noopener noreferrer">View listing</a></p>` : '');
 }
+const pendingStays = tripStays.filter(stay => !stay.name);
+document.getElementById('pending-summary-text').textContent = 'Not booked yet · ' + pendingStays.map(stay => `${stay.place} (${stay.dates})`).join(' · ');
 const staysDialog = document.getElementById('all-stays-dialog');
 document.getElementById('all-stays-content').innerHTML = tripStays.map(stay => `<article class="stay-entry">${stayMarkup(stay)}</article>`).join('');
 document.getElementById('all-stays-button').addEventListener('click', () => staysDialog.showModal());
