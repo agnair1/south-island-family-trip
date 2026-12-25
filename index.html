@@ -81,6 +81,14 @@
       <p class="booking-note">The estimate may change if the booking is amended. Hertz notes a 2.53% credit-card processing fee may apply. Pickup and drop-off times are omitted here because the reservation was updated.</p>
     </article>
     <article class="booking-card">
+      <h2>Hokitika stay · Booked</h2>
+      <h3>Stopforths Motel</h3>
+      <p>Tuesday, 2 March – Wednesday, 3 March 2027 · 1 night</p>
+      <p class="booking-meta">Booking.com · 2 adults + 1 child</p>
+      <p>Private parking, kitchenette and soundproof rooms listed.</p>
+      <p class="booking-note"><a href="https://www.booking.com/hotel/nz/stopforths.en-gb.html?checkin=2027-03-02&amp;checkout=2027-03-03&amp;group_adults=2&amp;group_children=1&amp;age=1&amp;no_rooms=1">View motel listing</a></p>
+    </article>
+    <article class="booking-card">
       <h2>Wānaka stay · Pending approval</h2>
       <h3>Living Lavish on Rowley</h3>
       <p>Friday, 5 March – Sunday, 7 March 2027 · 2 nights</p>
@@ -148,6 +156,11 @@ function selectStop(index) {
   const stop = stops[index];
   list.querySelectorAll('button').forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === index)));
   detail.innerHTML = `<div><h2>${index + 1}. ${stop.name} · ${stop.dateRange} · ${stop.nights}</h2><p>${stop.detail}</p><ul>${stop.sights.map(sight => `<li>${sight}</li>`).join('')}</ul></div><div><img class="photo" src="${stop.photo}" alt="${stop.photoAlt}" loading="lazy"><p class="credit">Photo: <a href="${stop.creditUrl}" target="_blank" rel="noopener noreferrer">${stop.credit}</a></p></div>`;
+  if (stop.name === 'Hokitika') {
+    const stay = document.createElement('p');
+    stay.innerHTML = '<strong>Stay · Booked</strong> — <a href="https://www.booking.com/hotel/nz/stopforths.en-gb.html?checkin=2027-03-02&amp;checkout=2027-03-03&amp;group_adults=2&amp;group_children=1&amp;age=1&amp;no_rooms=1">Stopforths Motel</a> · 2–3 March';
+    detail.firstElementChild.appendChild(stay);
+  }
   if (stop.name === 'Wānaka') {
     const stay = document.createElement('p');
     stay.innerHTML = '<strong>Stay · Pending approval</strong> — <a href="https://www.airbnb.com.au/rooms/1271363564625068669?adults=2&amp;check_in=2027-03-05&amp;check_out=2027-03-07&amp;infants=1">Living Lavish on Rowley</a> · 5–7 March';
