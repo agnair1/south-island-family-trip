@@ -50,6 +50,10 @@
     .map-stop:focus .stop { stroke: #f3a63b; stroke-width: 4; }
     .map-stop.is-selected .stop { fill: #a34412; stroke: #ffbf47; stroke-width: 4; transform-box: fill-box; transform-origin: center; transform: scale(1.55); filter: drop-shadow(0 0 3px #a34412); }
     .map-stop.is-selected .stop-number { font-size: 14px; font-weight: 800; }
+    .google-routes { border: 1px solid #d5dfda; border-radius: 12px; padding: 14px; margin: 0 0 18px; background: #fff; }
+    .google-routes h2 { font-size: 1.15rem; margin: 0 0 6px; }
+    .google-routes p { margin: 8px 0; color: #53636b; font-size: .9rem; }
+    .google-routes ul { margin: 0; padding-left: 20px; }
     .map-selection { margin: 0 0 8px; padding: 9px 12px; border-left: 5px solid #c45b17; border-radius: 6px; background: #fff1da; color: #713400; font-weight: 700; }
     .map-wrap { scroll-margin-top: 12px; }
     .map-stop.is-selected .stop-number { font-weight: 800; }
@@ -113,6 +117,16 @@
     <div class="dialog-heading"><h2 id="all-stays-title">All stays</h2><button type="button" id="close-stays">Close</button></div>
     <div id="all-stays-content"></div>
   </dialog>
+  <section class="google-routes" aria-label="Google Maps driving routes">
+    <h2>Google Maps routes</h2>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Christchurch%2C+New+Zealand&amp;destination=Queenstown%2C+New+Zealand&amp;travelmode=driving&amp;waypoints=Hokitika%2C+New+Zealand%7CFranz+Josef%2C+New+Zealand%7CHaast%2C+New+Zealand%7CWanaka%2C+New+Zealand%7CAoraki+Mount+Cook+Village%2C+New+Zealand%7CLake+Tekapo%2C+New+Zealand%7CQueenstown%2C+New+Zealand%7CTe+Anau%2C+New+Zealand" target="_blank" rel="noopener noreferrer">Open all stops in Google Maps</a>
+    <p>On phones, Google Maps may limit the number of stops. Open each section if any stops are missing.</p>
+    <ul>
+      <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Christchurch%2C+New+Zealand&amp;destination=Wanaka%2C+New+Zealand&amp;travelmode=driving&amp;waypoints=Hokitika%2C+New+Zealand%7CFranz+Josef%2C+New+Zealand%7CHaast%2C+New+Zealand" target="_blank" rel="noopener noreferrer">1–5 · Christchurch to Wānaka</a></li>
+      <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Wanaka%2C+New+Zealand&amp;destination=Queenstown%2C+New+Zealand&amp;travelmode=driving&amp;waypoints=Aoraki+Mount+Cook+Village%2C+New+Zealand%7CLake+Tekapo%2C+New+Zealand" target="_blank" rel="noopener noreferrer">5–8 · Wānaka to Queenstown</a></li>
+      <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Queenstown%2C+New+Zealand&amp;destination=Queenstown%2C+New+Zealand&amp;travelmode=driving&amp;waypoints=Te+Anau%2C+New+Zealand" target="_blank" rel="noopener noreferrer">8–10 · Queenstown to Te Anau and back</a></li>
+    </ul>
+  </section>
   <p class="map-selection" id="map-selection" aria-live="polite">Selected on map · 1. Christchurch</p>
   <div class="map-wrap" id="map-view">
     <svg id="trip-map" viewBox="0 0 720 560" role="img" aria-labelledby="map-title map-desc">
