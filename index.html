@@ -48,7 +48,10 @@
     .distance-bg, .distance-label { pointer-events: none; }
     .island-label { fill: #64756f; font: 500 12px system-ui, sans-serif; letter-spacing: .08em; }
     .map-stop:focus .stop { stroke: #f3a63b; stroke-width: 4; }
-    .map-stop.is-selected .stop { fill: #a34412; stroke: #ffbf47; stroke-width: 5; }
+    .map-stop.is-selected .stop { fill: #a34412; stroke: #ffbf47; stroke-width: 4; transform-box: fill-box; transform-origin: center; transform: scale(1.55); filter: drop-shadow(0 0 3px #a34412); }
+    .map-stop.is-selected .stop-number { font-size: 14px; font-weight: 800; }
+    .map-selection { margin: 0 0 8px; padding: 9px 12px; border-left: 5px solid #c45b17; border-radius: 6px; background: #fff1da; color: #713400; font-weight: 700; }
+    .map-wrap { scroll-margin-top: 12px; }
     .map-stop.is-selected .stop-number { font-weight: 800; }
     .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #596a70; font-size: .9rem; }
     .route-key { width: 22px; border-top: 3px solid #187b83; }
@@ -110,7 +113,8 @@
     <div class="dialog-heading"><h2 id="all-stays-title">All stays</h2><button type="button" id="close-stays">Close</button></div>
     <div id="all-stays-content"></div>
   </dialog>
-  <div class="map-wrap">
+  <p class="map-selection" id="map-selection" aria-live="polite">Selected on map · 1. Christchurch</p>
+  <div class="map-wrap" id="map-view">
     <svg id="trip-map" viewBox="0 0 720 560" role="img" aria-labelledby="map-title map-desc">
       <title id="map-title">South Island road trip map</title>
       <desc id="map-desc">Route from Christchurch along the West Coast to Haast, Wānaka, Aoraki and Lake Tekapo, then Queenstown and Te Anau, returning to Queenstown.</desc>
@@ -185,6 +189,7 @@ const list = document.querySelector('.stop-list');
 const detail = document.getElementById('stop-details');
 function selectStop(index) {
   const stop = stops[index];
+  document.getElementById('map-selection').textContent = `Selected on map · ${index + 1}. ${stop.name}`;
   svg.querySelectorAll('.map-stop').forEach(marker => {
     const selected = Number(marker.dataset.stopIndex) === index;
     marker.classList.toggle('is-selected', selected);
@@ -228,7 +233,10 @@ for (const [index, stop] of stops.entries()) {
   dates.textContent = stop.dateRange;
   button.append(label, dates);
   button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => selectStop(index));
+  button.addEventListener('click', () => {
+    selectStop(index);
+    document.getElementById('map-selection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   list.appendChild(button);
 }
 const island = add('text', { x: projection([170.7, -45.7])[0], y: projection([170.7, -45.7])[1], class: 'island-label', 'text-anchor': 'middle' });
